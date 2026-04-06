@@ -1,0 +1,69 @@
+# Check working directory
+getwd()
+
+# Set working directory (example)
+setwd("C:/Users/YourName/Documents/R_project")
+
+# Create a script (done in RStudio GUI)
+
+# Basic help commands
+?mean
+??plot
+
+# Simple function example
+mean(c(2, 4, 6, 8))
+# Create vectors
+age <- c(23, 45, 31, 50)
+names <- c("A", "B", "C", "D")
+
+# Check type
+class(age)
+class(names)
+
+# Arithmetic operations
+age + 10
+age * 2
+
+# Logical operations
+age > 30
+
+# Subsetting
+age[age > 30]
+
+# Named vectors
+names(age) <- names
+age["A"]
+# Load a dataset (CSV example)
+data <- read.csv("genomics_data.csv")
+
+# Inspect dataset
+head(data)
+str(data)
+dim(data)
+
+# Access a column
+data$sample_id
+
+# Subset rows
+subset_data <- data[data$quality > 30, ]
+
+# Save cleaned data
+write.csv(subset_data, "cleaned_data.csv", row.names = FALSE)
+# Simulated variant data
+variant <- data.frame(
+  CHROM = c("chr1", "chr1", "chr2"),
+  POS = c(101, 205, 309),
+  REF = c("A", "G", "T"),
+  ALT = c("G", "A", "C")
+)
+
+# View data
+variant
+
+# Extract ALT alleles
+alt_alleles <- variant$ALT
+
+# Inspect first entries
+head(alt_alleles)
+
+
