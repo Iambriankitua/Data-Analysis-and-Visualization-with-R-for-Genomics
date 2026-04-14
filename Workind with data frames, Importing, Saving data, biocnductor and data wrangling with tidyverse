@@ -1,0 +1,87 @@
+# Create a data frame (genomics-style)
+variants <- data.frame(
+  sample_id = c("S1", "S2", "S3"),
+  chromosome = c("chr1", "chr2", "chr1"),
+  position = c(12345, 67890, 13579),
+  alt = c("A", "T", "G")
+)
+
+# Inspect structure
+str(variants)
+dim(variants)
+head(variants)
+
+# Access column
+variants$alt
+
+# Convert to factor
+variants$chromosome <- as.factor(variants$chromosome)
+
+# Check levels
+levels(variants$chromosome)
+
+# Subset data
+chr1_data <- variants[variants$chromosome == "chr1", ]
+chr1_data
+# Read CSV file
+data <- read.csv("variants.csv")
+
+# Check structure
+str(data)
+
+# Save cleaned data
+write.csv(data, "clean_variants.csv", row.names = FALSE)
+# Install Bioconductor manager (only once)
+install.packages("BiocManager")
+
+# Install a Bioconductor package
+BiocManager::install("GenomicRanges")
+
+# Load package
+library(GenomicRanges)
+
+# Example: create genomic ranges object
+gr <- GRanges(
+  seqnames = c("chr1", "chr2"),
+  ranges = IRanges(start = c(100, 200), end = c(150, 250))
+)
+
+gr
+library(dplyr)
+
+# Example dataset
+data <- data.frame(
+  sample = c("S1", "S2", "S3", "S4"),
+  depth = c(30, 50, 20, 60),
+  chromosome = c("chr1", "chr1", "chr2", "chr2")
+)
+
+# Select columns
+data %>% select(sample, depth)
+
+# Filter rows
+data %>% filter(depth > 25)
+
+# Create new column
+data %>%
+  mutate(depth_kb = depth / 1000)
+
+# Group and summarise
+data %>%
+  group_by(chromosome) %>%
+  summarise(mean_depth = mean(depth))
+
+# Chain operations with pipe
+data %>%
+  filter(depth > 25) %>%
+  group_by(chromosome) %>%
+  summarise(mean_depth = mean(depth))
+library(tidyr)
+
+# Wide to long
+long_data <- pivot_longer(data,
+                          cols = depth,
+                          names_to = "metric",
+                          values_to = "value")
+
+long_data
