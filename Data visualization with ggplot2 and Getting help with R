@@ -1,0 +1,56 @@
+library(ggplot2)
+
+# Example: scatter plot
+ggplot(data = variants, aes(x = DP, y = QUAL)) +
+  geom_point() +
+  theme_minimal() +
+  labs(
+    title = "Quality vs Depth",
+    x = "Read Depth (DP)",
+    y = "Quality Score (QUAL)"
+  )
+ggplot(variants, aes(x = DP, y = QUAL, color = CHROM)) +
+  geom_point() +
+  theme_classic()
+ggplot(variants, aes(x = DP)) +
+  geom_histogram(binwidth = 10) +
+  theme_minimal() +
+  labs(title = "Distribution of Read Depth")
+ggplot(variants, aes(x = CHROM, y = QUAL)) +
+  geom_boxplot() +
+  theme(axis.text.x = element_text(angle = 90))
+ggplot(variants, aes(x = DP, y = QUAL)) +
+  geom_point(color = "blue", alpha = 0.5) +
+  theme_bw() +
+  labs(
+    title = "Customized Scatter Plot",
+    subtitle = "Genomic Variants",
+    caption = "Data Carpentry Example"
+  )
+# Get help on a function
+?ggplot
+
+# Search for a keyword
+??histogram
+
+# Check arguments of a function
+args(lm)
+
+# View session information
+sessionInfo()
+# List objects in environment
+ls()
+
+# Check working directory
+getwd()
+
+# List files in directory
+dir()
+# Example: Inspect dataset structure
+str(variants)
+
+# Summary statistics
+summary(variants)
+
+# Try function and inspect errors
+mean(variants$DP, na.rm = TRUE)
